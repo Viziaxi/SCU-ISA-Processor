@@ -23,6 +23,7 @@
 module buf_ifid(
     input clk,
     input reset,
+    input stop_write,
     input [31:0] instr_in,
     input [31:0] pc_in,
     output reg [31:0] instr_out,
@@ -30,12 +31,14 @@ module buf_ifid(
     );
 
 always @ (negedge clk) begin
-    if (reset) begin
-        instr_out <= 32'd0;
-        pc_out <= 32'd0;
-    end else begin
-        instr_out <= instr_in;
-        pc_out <= pc_in;
+    if (!stop_write) begin
+        if (reset) begin
+            instr_out <= 32'd0;
+            pc_out <= 32'd0;
+        end else begin
+            instr_out <= instr_in;
+            pc_out <= pc_in;
+        end
     end
 end
 
