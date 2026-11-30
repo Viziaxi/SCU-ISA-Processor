@@ -31,14 +31,12 @@ module buf_ifid(
     );
 
 always @ (negedge clk) begin
-    if (!stop_write) begin
-        if (reset) begin
-            instr_out <= 32'd0;
-            pc_out <= 32'd0;
-        end else begin
-            instr_out <= instr_in;
-            pc_out <= pc_in;
-        end
+    if (reset) begin
+        instr_out <= 32'd0;
+        pc_out <= 32'd0;
+    end else if (!stop_write) begin
+        instr_out <= instr_in;
+        pc_out <= pc_in;
     end
 end
 

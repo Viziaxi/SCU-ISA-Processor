@@ -28,17 +28,19 @@ module alu(
     output z, n
     );
 
+wire nadd;
 wire nsub;
 wire nneg;
+not(nadd, add);
 not(nsub, sub);
 not(nneg, neg);
 
 wire sel1;
 wire [1:0] sel2;
 
-and(sel1, add, neg, nsub);      // sel1 = 1 will negate A
-and(sel2[0], add, neg);         // sel2 = 01 will select 0 in mux3to1
-and(sel2[1], add, nneg, sub);   // sel2 = 10 will select -B in mux3to1
+and(sel1, nadd, neg, nsub);     // sel1 = 1 will negate A
+buf(sel2[0], neg);              // sel2 = 01 will select 0 in mux3to1
+and(sel2[1], nneg, sub);        // sel2 = 10 will select -B in mux3to1
 
 wire [31:0] negA;
 wire [31:0] negB;

@@ -26,10 +26,5 @@ module imm_gen(instr, imm_out);
     assign svpc_bits  = {{10{instr[21]}}, instr[21:0]};
     assign inc_bits = {{16{instr[15]}}, instr[15:0]};
     
-    two_mux mux2 (
-        .A (inc_bits),
-        .B (svpc_bits),
-        .control (instr[31]),
-        .out (imm_out)
-    );
+    mux2to1 mux2(imm_out, instr[31], inc_bits, svpc_bits);
 endmodule
