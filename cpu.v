@@ -151,8 +151,8 @@ mem_data dmem(
     clk,
     ex_mem_read,
     ex_mem_write,
-    ex_rs_val,
-    ex_rt_val,
+    eff_rs_val,
+    eff_rt_val,
     ex_mem_out
     );
 
