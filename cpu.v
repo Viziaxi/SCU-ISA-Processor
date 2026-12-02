@@ -1,6 +1,6 @@
 `timescale 1ns / 1ps
 
-module cpu(
+module cpu #(parameter INIT_FILE="demo_binary.mem") (
     input clk, reset
 );
 
@@ -18,7 +18,7 @@ assign pc_next = if_pc + 1;
 
 mux2to1 pc_addr_mux(pc_addr_in, pc_src, pc_next, id_rs_val);
 pc pc1(clk, reset, pc_addr_in, if_pc);
-mem_instr imem(clk, if_pc, if_instr);
+mem_instr #(.INIT_FILE(INIT_FILE)) imem(clk, if_pc, if_instr);
 
 // === IF/ID ===
 wire [31:0] id_instr;
