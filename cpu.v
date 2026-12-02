@@ -23,10 +23,11 @@ mem_instr imem(clk, if_pc, if_instr);
 // === IF/ID ===
 wire [31:0] id_instr;
 wire [31:0] id_pc;
+wire flush_ifid;
+or(flush_ifid, reset, pc_src);    // flush buffer if branching or jumping (pc_src=1)
 buf_ifid buf1(
     clk,
-    reset,
-    pc_src,    // flush buffer if branching or jumping (pc_src=1)
+    flush_ifid,
     if_instr,
     if_pc,
     id_instr,
