@@ -1,43 +1,12 @@
 `timescale 1ns / 1ps
-//////////////////////////////////////////////////////////////////////////////////
-// Company: 
-// Engineer: 
-// 
-// Create Date: 10/15/2026 02:22:00 PM
-// Design Name: 
-// Module Name: mem_instr
-// Project Name: 
-// Target Devices: 
-// Tool Versions: 
-// Description: 
-// 
-// Dependencies: 
-// 
-// Revision:
-// Revision 0.01 - File Created
-// Additional Comments:
-// 
-//////////////////////////////////////////////////////////////////////////////////
-
-
-module mem_instr(
-    input clk,
-    input [7:0] addr,
-    output reg [31:0] instr
-    );
-
-reg [31:0] data [255:0];
-
-always @ (posedge clk) begin
-    instr = data[addr];
-end
-
-// Instructions are hardcoded for this lab
-integer i;
-initial begin
-    for (i = 0; i < 256; i = i + 1) begin
-        data[i] = i * 2;
+module mem_instr #(parameter INIT_FILE="demo_binary.mem")(
+    input clk, input [31:0] addr, output reg [31:0] instr);
+    reg [31:0] data [0:255];
+    integer i;
+    initial begin
+        instr=0;
+        for(i=0;i<256;i=i+1) data[i]=0;
+        $readmemb(INIT_FILE,data);
     end
-end
-
+    always @(posedge clk) instr <= addr<256 ? data[addr[7:0]] : 32'b0;
 endmodule
