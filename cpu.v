@@ -21,13 +21,12 @@ pc pc1(clk, reset, pc_addr_in, if_pc);
 mem_instr imem(clk, if_pc, if_instr);
 
 // === IF/ID ===
-wire stop_ifid_write;
 wire [31:0] id_instr;
 wire [31:0] id_pc;
 buf_ifid buf1(
     clk,
     reset,
-    stop_ifid_write,
+    pc_src,    // flush buffer if branching or jumping (pc_src=1)
     if_instr,
     if_pc,
     id_instr,
