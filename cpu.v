@@ -64,13 +64,14 @@ mux4to1_bit pc_src_mux(
 
 wire [31:0] reg_data_in;
 wire [31:0] id_imm_out;
+wire [5:0] wb_rd;
 
 regfile rf1(
     clk,
     wb_reg_write,
     id_instr[21:16],
     id_instr[15:10],
-    id_instr[27:22],
+    wb_rd,
     reg_data_in,
     id_rs_val,
     id_rt_val
@@ -120,7 +121,6 @@ buf_idex buf2(
     );
 
 // === EX + MEM ===
-wire [5:0] wb_rd;
 wire fwd_a, fwd_b;
 wire [31:0] eff_rs_val;
 wire [31:0] eff_rt_val;
