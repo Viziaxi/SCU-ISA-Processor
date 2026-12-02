@@ -56,6 +56,8 @@ always @ (negedge clk) begin
         xrs_out <= 32'd0;
         xrt_out <= 32'd0;
         imm_out <= 32'd0;
+        rs_out <= 6'd0;
+        rt_out <= 6'd0;
         rd_out <= 6'd0;
         alu_ctrl_out <= 3'd0;
         alu_src_out <= 2'd0;
@@ -68,6 +70,8 @@ always @ (negedge clk) begin
         xrs_out <= xrs_in;
         xrt_out <= xrt_in;
         imm_out <= imm_in;
+        rs_out <= rs_in;
+        rt_out <= rt_in;
         rd_out <= rd_in;
         alu_ctrl_out <= alu_ctrl_in;
         alu_src_out <= alu_src_in;
